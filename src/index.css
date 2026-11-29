@@ -10,3 +10,22 @@ h1,h2,h3 { font-family: 'Manrope', sans-serif; }
 ::selection { background: #d7bd89; color: #111211; }
 a { text-decoration: none; }
 button { font: inherit; }
+
+/* Premium interaction layer */
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+section[id] { scroll-margin-top: 92px; }
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid #d7bd89; outline-offset: 4px; }
+img { display: block; }
+::selection { background: #d7bd89; color: #111211; }
+@media (prefers-reduced-motion: no-preference) {
+  main > section { animation: energix-arrive .7s ease both; }
+}
+@keyframes energix-arrive {
+  from { opacity: .94; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
