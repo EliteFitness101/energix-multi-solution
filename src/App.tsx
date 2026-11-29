@@ -6,7 +6,7 @@ import projectVisual3 from "@/assets/project-3.jpg";
 import livingVisual from "@/assets/blog-minimalist-living.jpg";
 import sustainableVisual from "@/assets/blog-sustainable-architecture.jpg";
 import urbanVisual from "@/assets/blog-urban-planning.jpg";
-import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight } from "lucide-react";
+import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight, MessageCircle, ChevronRight, Headphones } from "lucide-react";
 
 const services = [
   { n: "01", icon: Building2, title: "Property Listings & Brokerage", body: "Curated residential, commercial, industrial and land listings, supported by buyer, seller and tenant enquiries." },
@@ -39,6 +39,7 @@ const steps = [
 
 export default function App() {
   const [open, setOpen] = useState(false);
+  const [assistantOpen, setAssistantOpen] = useState(false);
   const nav = [["Services", "#services"], ["Approach", "#approach"], ["About", "#about"], ["Contact", "#contact"]];
   return (
     <main id="top" className="min-h-screen bg-[#111211] text-[#f5f1e9]">
@@ -103,6 +104,32 @@ export default function App() {
       <section id="contact" className="bg-[#eeeae1] py-24 text-[#171917] sm:py-32"><div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_.8fr] lg:gap-28 lg:px-12"><div><p className="text-[10px] tracking-[.28em] text-[#8e754a]">LET'S BUILD</p><h2 className="mt-6 text-5xl font-light leading-[1.02] tracking-[-.055em] sm:text-7xl">Have a project<br/>in <span className="font-medium">mind?</span></h2><p className="mt-8 max-w-lg text-base leading-8 text-black/60">Every strong project begins with a clear brief. Bring us your vision, scope and ambitions; let’s shape the right way forward.</p></div><div className="flex flex-col justify-between border-t border-black/20 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><div><p className="text-[10px] tracking-[.2em] text-[#8e754a]">LET’S START A CONVERSATION</p><h3 className="mt-5 text-2xl font-medium">A considered start.<br/>A stronger outcome.</h3><p className="mt-4 max-w-sm text-sm leading-7 text-black/55">Explore our capabilities and approach, then connect with the Energix team through your established business channel.</p></div><div className="mt-14 rounded-2xl border border-black/10 bg-white/55 p-6 shadow-[0_12px_35px_rgba(20,20,18,.05)]"><p className="text-[10px] tracking-[.2em] text-black/40">WEBSITE</p><p className="mt-2 text-sm">energix.resofit.fit</p></div></div></div></section>
 
       <footer className="bg-[#111211] px-5 py-8 text-white/40 sm:px-8 lg:px-12"><div className="mx-auto flex max-w-[1440px] flex-col justify-between gap-4 text-[9px] tracking-[.18em] sm:flex-row"><span>© {new Date().getFullYear()} ENERGIX MULTI SOLUTION NIG LTD</span><a href="#top" className="text-[#d7bd89]">BACK TO TOP ↑</a><span>CONSTRUCTION · ENGINEERING · DELIVERY</span></div></footer>
+
+      <div className="fixed bottom-5 right-5 z-[70] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7">
+        {assistantOpen && <section role="dialog" aria-modal="false" aria-label="Energix concierge panel" className="flex max-h-[min(76vh,680px)] w-[min(92vw,410px)] flex-col overflow-hidden rounded-[26px] border border-[#d7bd89]/30 bg-[#151815] text-[#f5f1e9] shadow-[0_28px_100px_rgba(0,0,0,.55)]">
+          <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-[#22251f] to-[#151815] px-5 py-5">
+            <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#d7bd89]/40 bg-[#d7bd89]/10 text-[#e5d1a7]"><Headphones size={20}/></span><div><p className="text-[10px] font-semibold tracking-[.2em] text-[#e5d1a7]">ENERGIX CONCIERGE</p><p className="mt-1 text-[11px] text-white/45">Property · Projects · Solutions</p></div></div>
+            <button type="button" aria-label="Close concierge panel" onClick={() => setAssistantOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/65 transition hover:border-[#d7bd89]/50 hover:text-white"><X size={17}/></button>
+          </div>
+          <div className="flex-1 overflow-y-auto p-5">
+            <div className="rounded-2xl border border-white/10 bg-white/[.035] p-4"><p className="text-sm font-medium">Welcome to Energix.</p><p className="mt-2 text-xs leading-6 text-white/55">What would you like to explore today? Choose a service and we’ll take you to the right part of our website.</p></div>
+            <p className="mb-3 mt-6 text-[9px] tracking-[.2em] text-[#d7bd89]">EXPLORE OUR SERVICES</p>
+            <div className="grid gap-2">
+              {[
+                ["Property listings, sales & rentals","#services"],
+                ["Estate & property management","#services"],
+                ["Property investment & development","#services"],
+                ["Construction, factories & gym facilities","#services"],
+                ["Solar, security & surveillance","#services"],
+                ["Procurement & global supply","#services"]
+              ].map(([label,href])=><a key={label} href={href} onClick={()=>setAssistantOpen(false)} className="group flex items-center justify-between rounded-xl border border-white/[.08] bg-white/[.025] px-4 py-3 text-xs text-white/75 transition hover:border-[#d7bd89]/35 hover:bg-[#d7bd89]/[.07] hover:text-[#f5e6c7]"><span>{label}</span><ChevronRight size={15} className="text-[#d7bd89]/65 transition group-hover:translate-x-1"/></a>)}
+            </div>
+            <div className="mt-5 rounded-2xl border border-[#d7bd89]/25 bg-[#d7bd89]/[.07] p-4"><p className="text-[9px] tracking-[.18em] text-[#d7bd89]">PROJECT ENQUIRIES</p><p className="mt-2 text-xs leading-6 text-white/65">For a property, investment, construction or technology enquiry, open our contact section and share your brief.</p><a href="#contact" onClick={()=>setAssistantOpen(false)} className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#d7bd89] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#171917] transition hover:bg-[#ead8b3]">MAKE AN ENQUIRY <ArrowUpRight size={13}/></a></div>
+          </div>
+          <div className="border-t border-white/10 px-5 py-3 text-center text-[9px] tracking-[.12em] text-white/35">ENERGIX MULTI SOLUTION NIG LTD</div>
+        </section>}
+        <button type="button" aria-expanded={assistantOpen} aria-label={assistantOpen ? "Close Energix concierge" : "Open Energix concierge"} onClick={() => setAssistantOpen(!assistantOpen)} className="group flex items-center gap-3 rounded-full border border-[#e2c995]/60 bg-[#d7bd89] py-3 pl-5 pr-3 text-[#171917] shadow-[0_12px_36px_rgba(0,0,0,.35)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#ead8b3] hover:shadow-[0_18px_44px_rgba(0,0,0,.42)]"><span className="text-[10px] font-semibold tracking-[.15em]">{assistantOpen ? "CLOSE" : "HOW CAN WE HELP?"}</span><span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171917] text-[#e5d1a7]">{assistantOpen ? <X size={18}/> : <MessageCircle size={19}/>}</span></button>
+      </div>
     </main>
   );
 }
