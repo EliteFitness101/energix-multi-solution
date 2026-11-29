@@ -40,7 +40,23 @@ const steps = [
 export default function App() {
   const [open, setOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
-  const nav = [["Services", "#services"], ["Approach", "#approach"], ["About", "#about"], ["Contact", "#contact"]];
+  const [enquiryName, setEnquiryName] = useState("");
+  const [enquiryPhone, setEnquiryPhone] = useState("");
+  const [enquiryEmail, setEnquiryEmail] = useState("");
+  const [enquiryService, setEnquiryService] = useState("Property Listings & Brokerage");
+  const [enquiryBrief, setEnquiryBrief] = useState("");
+  const nav = [["Home", "#top"], ["Services", "#services"], ["Approach", "#approach"], ["About", "#about"], ["Projects", "#projects"], ["Contact", "#contact"]];
+  const whatsappMessage = [
+    "Hello Energix Multi Solution Nig Ltd.",
+    "I would like to make a project enquiry.",
+    "Name: " + enquiryName,
+    "Phone: " + enquiryPhone,
+    "Email: " + (enquiryEmail || "Not provided"),
+    "Service: " + enquiryService,
+    "Brief: " + enquiryBrief,
+    "Source: energix.resofit.fit concierge"
+  ].join("\n");
+  const whatsappHref = "https://wa.me/2348132255842?text=" + encodeURIComponent(whatsappMessage);
   return (
     <main id="top" className="min-h-screen bg-[#111211] text-[#f5f1e9]">
       <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#111211]/90 backdrop-blur-xl">
@@ -112,19 +128,39 @@ export default function App() {
             <button type="button" aria-label="Close concierge panel" onClick={() => setAssistantOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/65 transition hover:border-[#d7bd89]/50 hover:text-white"><X size={17}/></button>
           </div>
           <div className="flex-1 overflow-y-auto p-5">
-            <div className="rounded-2xl border border-white/10 bg-white/[.035] p-4"><p className="text-sm font-medium">Welcome to Energix.</p><p className="mt-2 text-xs leading-6 text-white/55">What would you like to explore today? Choose a service and we’ll take you to the right part of our website.</p></div>
-            <p className="mb-3 mt-6 text-[9px] tracking-[.2em] text-[#d7bd89]">EXPLORE OUR SERVICES</p>
-            <div className="grid gap-2">
-              {[
-                ["Property listings, sales & rentals","#services"],
-                ["Estate & property management","#services"],
-                ["Property investment & development","#services"],
-                ["Construction, factories & gym facilities","#services"],
-                ["Solar, security & surveillance","#services"],
-                ["Procurement & global supply","#services"]
-              ].map(([label,href])=><a key={label} href={href} onClick={()=>setAssistantOpen(false)} className="group flex items-center justify-between rounded-xl border border-white/[.08] bg-white/[.025] px-4 py-3 text-xs text-white/75 transition hover:border-[#d7bd89]/35 hover:bg-[#d7bd89]/[.07] hover:text-[#f5e6c7]"><span>{label}</span><ChevronRight size={15} className="text-[#d7bd89]/65 transition group-hover:translate-x-1"/></a>)}
+            <div className="rounded-2xl border border-white/10 bg-white/[.035] p-4">
+              <p className="text-sm font-medium">Welcome to Energix.</p>
+              <p className="mt-2 text-xs leading-6 text-white/55">Explore the business or send a project brief directly to our team. Your selected service and contact details will be carried into the enquiry.</p>
             </div>
-            <div className="mt-5 rounded-2xl border border-[#d7bd89]/25 bg-[#d7bd89]/[.07] p-4"><p className="text-[9px] tracking-[.18em] text-[#d7bd89]">PROJECT ENQUIRIES</p><p className="mt-2 text-xs leading-6 text-white/65">For a property, investment, construction or technology enquiry, open our contact section and share your brief.</p><a href="#contact" onClick={()=>setAssistantOpen(false)} className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#d7bd89] px-4 py-3 text-[9px] font-semibold tracking-[.14em] text-[#171917] transition hover:bg-[#ead8b3]">MAKE AN ENQUIRY <ArrowUpRight size={13}/></a></div>
+            <p className="mb-3 mt-6 text-[9px] tracking-[.2em] text-[#d7bd89]">QUICK NAVIGATION</p>
+            <div className="grid grid-cols-2 gap-2">
+              {nav.map(([label,href])=><a key={label} href={href} onClick={()=>setAssistantOpen(false)} className="flex items-center justify-between rounded-xl border border-white/[.08] bg-white/[.025] px-3 py-3 text-[11px] text-white/75 transition hover:border-[#d7bd89]/35 hover:text-[#f5e6c7]"><span>{label}</span><ChevronRight size={14} className="text-[#d7bd89]/65"/></a>)}
+            </div>
+            <div className="mt-6 flex items-center justify-between">
+              <p className="text-[9px] tracking-[.2em] text-[#d7bd89]">START A PROJECT ENQUIRY</p>
+              <span className="rounded-full border border-emerald-400/25 bg-emerald-400/[.07] px-2.5 py-1 text-[8px] tracking-[.12em] text-emerald-200">WHATSAPP HANDOFF</span>
+            </div>
+            <form className="mt-3 grid gap-3" onSubmit={(event)=>event.preventDefault()}>
+              <label className="grid gap-1.5 text-[10px] text-white/55">Full name
+                <input required autoComplete="name" value={enquiryName} onChange={(event)=>setEnquiryName(event.target.value)} placeholder="Your name" className="w-full rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-xs text-white outline-none placeholder:text-white/25 focus:border-[#d7bd89]/60"/>
+              </label>
+              <label className="grid gap-1.5 text-[10px] text-white/55">Phone / WhatsApp
+                <input required type="tel" autoComplete="tel" value={enquiryPhone} onChange={(event)=>setEnquiryPhone(event.target.value)} placeholder="+234…" className="w-full rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-xs text-white outline-none placeholder:text-white/25 focus:border-[#d7bd89]/60"/>
+              </label>
+              <label className="grid gap-1.5 text-[10px] text-white/55">Email <span className="text-white/30">(optional)</span>
+                <input type="email" autoComplete="email" value={enquiryEmail} onChange={(event)=>setEnquiryEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-xs text-white outline-none placeholder:text-white/25 focus:border-[#d7bd89]/60"/>
+              </label>
+              <label className="grid gap-1.5 text-[10px] text-white/55">What do you need?
+                <select value={enquiryService} onChange={(event)=>setEnquiryService(event.target.value)} className="w-full rounded-xl border border-white/10 bg-[#20231f] px-3 py-3 text-xs text-white outline-none focus:border-[#d7bd89]/60">
+                  {services.map((service)=><option key={service.n} value={service.title}>{service.title}</option>)}
+                </select>
+              </label>
+              <label className="grid gap-1.5 text-[10px] text-white/55">Project brief
+                <textarea required rows={4} value={enquiryBrief} onChange={(event)=>setEnquiryBrief(event.target.value)} placeholder="Tell us about your project, location, scope and timeline…" className="w-full resize-y rounded-xl border border-white/10 bg-black/25 px-3 py-3 text-xs leading-5 text-white outline-none placeholder:text-white/25 focus:border-[#d7bd89]/60"/>
+              </label>
+              <a href={whatsappHref} target="_blank" rel="noreferrer" onClick={(event)=>{if(!enquiryName.trim()||!enquiryPhone.trim()||!enquiryBrief.trim()){event.preventDefault();return;}setAssistantOpen(false);}} className={"mt-1 inline-flex items-center justify-center gap-2 rounded-full px-5 py-3.5 text-[10px] font-semibold tracking-[.14em] text-[#171917] transition "+(enquiryName.trim()&&enquiryPhone.trim()&&enquiryBrief.trim()?"bg-[#d7bd89] hover:bg-[#ead8b3]":"cursor-not-allowed bg-[#d7bd89]/40")}>SEND ENQUIRY ON WHATSAPP <ArrowUpRight size={14}/></a>
+              <p className="text-center text-[9px] leading-5 text-white/35">Your message opens in WhatsApp for review and sending. No message is sent until you press Send in WhatsApp.</p>
+            </form>
           </div>
           <div className="border-t border-white/10 px-5 py-3 text-center text-[9px] tracking-[.12em] text-white/35">ENERGIX MULTI SOLUTION NIG LTD</div>
         </section>}
