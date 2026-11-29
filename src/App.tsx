@@ -9,12 +9,18 @@ import urbanVisual from "@/assets/blog-urban-planning.jpg";
 import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight } from "lucide-react";
 
 const services = [
-  { n: "01", icon: Building2, title: "Building Construction", body: "Coordinated building delivery, from early planning and site preparation through construction and handover." },
-  { n: "02", icon: DraftingCompass, title: "Civil & Structural Works", body: "Practical civil and structural solutions aligned with project requirements, site conditions and applicable standards." },
-  { n: "03", icon: Wrench, title: "Renovation & Fit-Out", body: "Thoughtful upgrades, refurbishment and fit-out works for spaces that need a new lease of life." },
-  { n: "04", icon: HardHat, title: "Project Management", body: "Clear coordination of people, programme, materials and work stages to keep delivery organised." },
-  { n: "05", icon: Layers3, title: "Engineering Solutions", body: "Integrated technical support and multidisciplinary coordination tailored to each project brief." },
-  { n: "06", icon: ShieldCheck, title: "Procurement & Delivery", body: "Structured sourcing and delivery coordination for project materials, equipment and site needs." },
+  { n: "01", icon: Building2, title: "Property Listings & Brokerage", body: "Curated residential, commercial, industrial and land listings, supported by buyer, seller and tenant enquiries." },
+  { n: "02", icon: Building2, title: "Sales, Leasing & Rentals", body: "Property sales, commercial leasing, residential rentals and lease coordination across a range of property types." },
+  { n: "03", icon: Layers3, title: "Estate & Property Management", body: "Structured estate operations, occupancy coordination, facilities oversight, maintenance planning and tenant support." },
+  { n: "04", icon: DraftingCompass, title: "Property Investment & Development", body: "Investment enquiries, development opportunities and project partnerships supported by clear project information." },
+  { n: "05", icon: Building2, title: "Residential & Commercial Construction", body: "Building delivery for homes, offices, retail spaces and mixed-use developments, from planning through handover." },
+  { n: "06", icon: HardHat, title: "Civil, Structural & Industrial Works", body: "Civil infrastructure, structural works, industrial buildings, warehouses and factory construction." },
+  { n: "07", icon: Wrench, title: "Renovation, Fit-Out & Facilities", body: "Refurbishment, interior fit-outs, commercial upgrades and ongoing building maintenance." },
+  { n: "08", icon: Layers3, title: "Gym & Wellness Facility Construction", body: "Purpose-designed gyms, fitness studios and wellness spaces, including layout, fit-out and equipment coordination." },
+  { n: "09", icon: ShieldCheck, title: "Solar & Renewable Energy", body: "Solar equipment sourcing and importation, sales, system design, installation and maintenance coordination." },
+  { n: "10", icon: ShieldCheck, title: "Security & Surveillance Systems", body: "Security gadgets, CCTV, video surveillance, access control, alarms and integrated building-security solutions." },
+  { n: "11", icon: Wrench, title: "Procurement, Import & Supply", body: "Local and international sourcing, equipment importation, materials supply and delivery coordination." },
+  { n: "12", icon: MoveUpRight, title: "Omnichannel Business Support", body: "Connected customer journeys for enquiries, property discovery, viewing requests, quotations, service bookings and follow-up." },
 ];
 const architecturalVisuals = [
   { image: projectVisual1, label: "Architectural visual 01", category: "Built form" },
@@ -75,6 +81,7 @@ export default function App() {
             <p className="max-w-sm text-sm leading-7 text-black/60">A considered, multi-disciplinary approach that brings clarity to complex briefs and momentum to every stage of delivery.</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{services.map(({n,icon:Icon,title,body}) => <article key={n} className="group min-h-[270px] rounded-2xl border border-black/[.08] bg-[#f6f3ed] p-7 shadow-[0_8px_28px_rgba(20,20,18,.035)] transition-all duration-500 hover:-translate-y-1 hover:border-[#b99a62]/40 hover:bg-white hover:shadow-[0_18px_44px_rgba(20,20,18,.09)] sm:p-9"><div className="flex items-start justify-between"><span className="text-[10px] tracking-[.2em] text-[#9b8152]">{n}</span><Icon size={23} strokeWidth={1.2} className="text-[#9b8152]"/></div><h3 className="mt-14 text-2xl font-medium tracking-[-.035em]">{title}</h3><p className="mt-4 max-w-sm text-sm leading-7 text-black/60">{body}</p></article>)}</div>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-[#b99a62]/30 bg-[#191c19] p-8 text-[#f5f1e9] shadow-[0_18px_50px_rgba(20,20,18,.12)] sm:p-10"><div className="grid gap-8 lg:grid-cols-[1.2fr_.8fr] lg:items-end"><div><p className="text-[10px] tracking-[.28em] text-[#d7bd89]">ONE CONNECTED EXPERIENCE</p><h3 className="mt-4 max-w-2xl text-3xl font-light leading-tight tracking-[-.04em] sm:text-4xl">From first discovery to lasting service.</h3><p className="mt-4 max-w-2xl text-sm leading-7 text-white/60">Energix is designed around a connected customer journey, with ChatB2K Omni as the omnichannel engagement layer for property enquiries, viewing requests, investment leads, quotations, bookings, service requests and follow-up across connected channels.</p></div><div className="flex flex-col gap-3 border-t border-white/15 pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0"><p className="text-[9px] tracking-[.22em] text-[#d7bd89]">ENERGIX × CHATB2K OMNI</p><p className="text-sm leading-7 text-white/65">A unified front door for customers, partners, tenants and project stakeholders.</p><a href="#contact" className="mt-2 inline-flex w-fit items-center gap-3 rounded-full border border-[#d7bd89]/60 bg-[#d7bd89] px-6 py-3.5 text-[10px] font-semibold tracking-[.16em] text-[#171917] transition hover:-translate-y-0.5 hover:bg-[#ead8b3]">START A CONVERSATION <ArrowUpRight size={14}/></a></div></div></div>
           
         </div>
       </section>
