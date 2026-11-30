@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import VisualPortfolio from "@/components/VisualPortfolio";
 import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight, MessageCircle, ChevronLeft, ChevronRight, Headphones } from "lucide-react";
 
 const services = [
@@ -15,7 +16,7 @@ const services = [
   { n: "11", icon: Wrench, title: "Procurement, Import & Supply", body: "Local and international sourcing, equipment importation, materials supply and delivery coordination." },
   { n: "12", icon: MoveUpRight, title: "Omnichannel Business Support", body: "Connected customer journeys for enquiries, property discovery, viewing requests, quotations, service bookings and follow-up." },
 ];
-const heroVideo = "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/arch/Construction_teams_working_on_site_1f9d8dab.mp4";
+const heroVideo = "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/hero/Construction_teams_working_on_site_1f9d8dab.mp4";
 const portfolioVideos = [
   { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/543bf083-54f5-46d0-9279-ec4e71e19eaf.mov", label: "Portfolio film 01" },
   { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/b0584521-ba91-4c54-a60f-4c8d139966ca.mov", label: "Portfolio film 02" },
@@ -141,7 +142,7 @@ export default function App() {
       setChatSending(false);
     }
   };
-  const nav = [["Home", "#top"], ["Services", "#services"], ["Approach", "#approach"], ["About", "#about"], ["Projects", "#projects"], ["Contact", "#contact"]];
+  const nav = [["Home", "#top"], ["Services", "#services"], ["Environments", "#visual-world"], ["Approach", "#approach"], ["About", "#about"], ["Projects", "#projects"], ["Contact", "#contact"]];
   const whatsappMessage = [
     "Hello Energix Multi Solution Nig Ltd.",
     "I would like to make a project enquiry.",
@@ -223,6 +224,8 @@ export default function App() {
           <div className="pt-2"><p className="text-xl font-light leading-9 text-white/85 sm:text-2xl">We approach every brief as a responsibility: understand the need, coordinate the right work and keep delivery focused on the outcome.</p><p className="mt-8 max-w-xl text-sm leading-8 text-white/50">Our work is shaped by close coordination, considered planning and a clear understanding of each project’s priorities. We bring the right focus to the brief, the site and the people responsible for delivery.</p><div className="mt-12 grid grid-cols-2 gap-6 border-t border-white/15 pt-7"><div><p className="text-[9px] tracking-[.2em] text-white/40">OUR FOCUS</p><p className="mt-2 text-sm">Responsible delivery</p></div><div><p className="text-[9px] tracking-[.2em] text-white/40">OUR STANDARD</p><p className="mt-2 text-sm">Clear communication</p></div></div></div>
         </div>
       </section>
+
+      <VisualPortfolio />
 
       <section id="approach" className="bg-[#e8e4da] py-24 text-[#191a18] sm:py-32">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"><p className="text-[10px] tracking-[.28em] text-[#8e754a]">HOW WE WORK</p><div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end"><h2 className="max-w-2xl text-5xl font-light leading-[1.02] tracking-[-.055em] sm:text-7xl">Good work starts<br/>with <span className="font-medium">good process.</span></h2><p className="max-w-sm text-sm leading-7 text-black/55">A considered sequence helps teams stay aligned from first conversation to final handover.</p></div><div className="mt-16 grid border-t border-black/20 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,title,body]) => <article key={n} className="border-b border-black/20 py-8 pr-7 sm:border-r sm:px-6 lg:first:pl-0"><p className="text-[10px] tracking-[.2em] text-[#9b8152]">{n}</p><h3 className="mt-12 text-xl font-medium">{title}</h3><p className="mt-4 text-sm leading-7 text-black/55">{body}</p></article>)}</div></div>
