@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight, MessageCircle, ChevronRight, Headphones } from "lucide-react";
+import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight, MessageCircle, ChevronLeft, ChevronRight, Headphones } from "lucide-react";
 
 const services = [
   { n: "01", icon: Building2, title: "Property Listings & Brokerage", body: "Curated residential, commercial, industrial and land listings, supported by buyer, seller and tenant enquiries." },
