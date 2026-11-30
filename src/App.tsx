@@ -1,11 +1,4 @@
-import { useEffect, useState } from "react";
-import heroArchitecture from "@/assets/hero-architecture.jpg";
-import projectVisual1 from "@/assets/project-1.jpg";
-import projectVisual2 from "@/assets/project-2.jpg";
-import projectVisual3 from "@/assets/project-3.jpg";
-import livingVisual from "@/assets/blog-minimalist-living.jpg";
-import sustainableVisual from "@/assets/blog-sustainable-architecture.jpg";
-import urbanVisual from "@/assets/blog-urban-planning.jpg";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X, Building2, HardHat, DraftingCompass, Wrench, ShieldCheck, Layers3, MoveUpRight, MessageCircle, ChevronRight, Headphones } from "lucide-react";
 
 const services = [
@@ -22,13 +15,12 @@ const services = [
   { n: "11", icon: Wrench, title: "Procurement, Import & Supply", body: "Local and international sourcing, equipment importation, materials supply and delivery coordination." },
   { n: "12", icon: MoveUpRight, title: "Omnichannel Business Support", body: "Connected customer journeys for enquiries, property discovery, viewing requests, quotations, service bookings and follow-up." },
 ];
-const architecturalVisuals = [
-  { image: projectVisual1, label: "Architectural visual 01", category: "Built form" },
-  { image: projectVisual2, label: "Architectural visual 02", category: "Spatial composition" },
-  { image: projectVisual3, label: "Architectural visual 03", category: "Structure & context" },
-  { image: livingVisual, label: "Living-space visual", category: "Interior & lifestyle" },
-  { image: sustainableVisual, label: "Sustainable design visual", category: "Materials & environment" },
-  { image: urbanVisual, label: "Urban design visual", category: "City & place" },
+const heroVideo = "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/arch/Construction_teams_working_on_site_1f9d8dab.mp4";
+const portfolioVideos = [
+  { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/543bf083-54f5-46d0-9279-ec4e71e19eaf.mov", label: "Portfolio film 01" },
+  { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/b0584521-ba91-4c54-a60f-4c8d139966ca.mov", label: "Portfolio film 02" },
+  { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/d9bbaa70-b1a0-483f-b766-753b17413a16.mov", label: "Portfolio film 03" },
+  { src: "https://ab2ttlkn9no0tuoa.public.blob.vercel-storage.com/energix/portfolio/de309941-7ea2-4d06-a9bc-37f70bcd9226.mov", label: "Portfolio film 04" },
 ];
 const steps = [
   ["01", "Understand the brief", "Clarify scope, priorities, site conditions and expected outcomes."],
@@ -40,6 +32,41 @@ const steps = [
 export default function App() {
   const [open, setOpen] = useState(false);
   const [assistantOpen, setAssistantOpen] = useState(false);
+  const heroVideoRef = useRef<HTMLVideoElement>(null);
+  const [heroSoundOn, setHeroSoundOn] = useState(false);
+  const [activePortfolio, setActivePortfolio] = useState(0);
+  useEffect(() => {
+    const video = heroVideoRef.current;
+    if (!video) return;
+    video.volume = 0.33;
+    video.muted = !heroSoundOn;
+    if (heroSoundOn) video.play().catch(() => setHeroSoundOn(false));
+  }, [heroSoundOn]);
+  useEffect(() => {
+    let unlocked = false;
+    const attemptSound = () => {
+      if (unlocked) return;
+      const video = heroVideoRef.current;
+      if (!video) return;
+      video.volume = 0.33;
+      video.muted = false;
+      video.play().then(() => {
+        unlocked = true;
+        setHeroSoundOn(true);
+      }).catch(() => {
+        video.muted = true;
+      });
+    };
+    const events: Array<keyof WindowEventMap> = ["pointerdown", "touchstart", "keydown", "wheel", "scroll"];
+    events.forEach((eventName) => window.addEventListener(eventName, attemptSound, { passive: true, once: false }));
+    document.addEventListener("visibilitychange", attemptSound);
+    const delayedAttempt = window.setTimeout(attemptSound, 3000);
+    return () => {
+      window.clearTimeout(delayedAttempt);
+      events.forEach((eventName) => window.removeEventListener(eventName, attemptSound));
+      document.removeEventListener("visibilitychange", attemptSound);
+    };
+  }, []);
   const [enquiryName, setEnquiryName] = useState("");
   const [enquiryPhone, setEnquiryPhone] = useState("");
   const [enquiryEmail, setEnquiryEmail] = useState("");
@@ -141,10 +168,27 @@ export default function App() {
       </header>
 
       <section className="relative flex min-h-[760px] items-end overflow-hidden bg-[#111211] pt-32">
-        <div aria-hidden="true" className="absolute inset-0 bg-cover bg-[center_42%] opacity-40" style={{ backgroundImage: `url(${heroArchitecture})` }} />
+        <video ref={heroVideoRef} aria-label="Energix construction team at work" className="absolute inset-0 h-full w-full object-cover object-center opacity-55" src={heroVideo} autoPlay muted loop playsInline preload="metadata" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#111211]/95 via-[#111211]/65 to-[#111211]/25" />
         <div className="absolute inset-0 opacity-40" style={{backgroundImage:"linear-gradient(90deg,transparent 49.8%,rgba(215,189,137,.12) 50%,transparent 50.2%),linear-gradient(rgba(215,189,137,.08) 1px,transparent 1px)",backgroundSize:"120px 120px"}}/>
         <div className="absolute inset-0 bg-gradient-to-t from-[#111211] via-transparent to-[#111211]/30"/>
+        <button type="button" onClick={() => {
+          const video = heroVideoRef.current;
+          if (!video) return;
+          if (heroSoundOn) {
+            video.muted = true;
+            setHeroSoundOn(false);
+          } else {
+            video.volume = 0.33;
+            video.muted = false;
+            video.play().then(() => setHeroSoundOn(true)).catch(() => {
+              video.muted = true;
+              setHeroSoundOn(false);
+            });
+          }
+        }} aria-label={heroSoundOn ? "Mute hero video" : "Enable hero video sound"} className="absolute right-5 top-28 z-10 inline-flex items-center gap-2 rounded-full border border-[#d7bd89]/55 bg-[#111211]/75 px-4 py-2.5 text-[9px] tracking-[.16em] text-[#f0dfbd] backdrop-blur-md sm:right-8 lg:right-12">
+          {heroSoundOn ? "SOUND ON · 33%" : "ENABLE SOUND · 33%"}
+        </button>
         <div className="relative mx-auto w-full max-w-[1440px] px-5 pb-24 sm:px-8 sm:pb-32 lg:px-12">
           <div className="mb-9 flex items-center gap-4 text-[9px] tracking-[.32em] text-[#d7bd89] sm:text-[10px]"><span className="h-px w-12 bg-[#d7bd89]"/> CONSTRUCTION · ENGINEERING · PROJECT DELIVERY</div>
           <h1 className="max-w-5xl text-[clamp(3.5rem,9vw,8.7rem)] font-light leading-[.92] tracking-[-.065em] text-white">BUILDING<br/><span className="font-medium text-[#d7bd89]">WHAT</span> MATTERS.</h1>
@@ -184,7 +228,39 @@ export default function App() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"><p className="text-[10px] tracking-[.28em] text-[#8e754a]">HOW WE WORK</p><div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end"><h2 className="max-w-2xl text-5xl font-light leading-[1.02] tracking-[-.055em] sm:text-7xl">Good work starts<br/>with <span className="font-medium">good process.</span></h2><p className="max-w-sm text-sm leading-7 text-black/55">A considered sequence helps teams stay aligned from first conversation to final handover.</p></div><div className="mt-16 grid border-t border-black/20 sm:grid-cols-2 lg:grid-cols-4">{steps.map(([n,title,body]) => <article key={n} className="border-b border-black/20 py-8 pr-7 sm:border-r sm:px-6 lg:first:pl-0"><p className="text-[10px] tracking-[.2em] text-[#9b8152]">{n}</p><h3 className="mt-12 text-xl font-medium">{title}</h3><p className="mt-4 text-sm leading-7 text-black/55">{body}</p></article>)}</div></div>
       </section>
 
-      <section id="projects" className="bg-[#111211] py-24 sm:py-32"><div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12"><div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-10 sm:flex-row sm:items-end"><div><p className="text-[10px] tracking-[.28em] text-[#d7bd89]">PROJECT EXPERIENCE</p><h2 className="mt-5 text-5xl font-light tracking-[-.055em] sm:text-7xl">Proof in the<br/><span className="text-[#d7bd89]">work itself.</span></h2></div><p className="max-w-sm text-sm leading-7 text-white/55">Explore architectural forms, spatial ideas and material perspectives that celebrate thoughtful design and the built environment.</p></div><div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{architecturalVisuals.map((visual, index) => <figure key={visual.label} className="group overflow-hidden rounded-2xl border border-white/10 bg-[#191c19] shadow-[0_18px_50px_rgba(0,0,0,.22)] transition-all duration-500 hover:-translate-y-1 hover:border-[#d7bd89]/35 hover:shadow-[0_24px_60px_rgba(0,0,0,.32)]"><div className="relative aspect-[4/3] overflow-hidden"><img src={visual.image} alt={`${visual.label} — illustrative architectural imagery, not a verified Energix project`} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"/><span className="absolute left-4 top-4 bg-[#111211]/80 px-3 py-2 text-[8px] tracking-[.18em] text-[#e5d1a7]">VISUAL REFERENCE · {String(index + 1).padStart(2, "0")}</span></div><figcaption className="flex items-center justify-between gap-3 px-5 py-4"><span className="text-sm text-white/85">{visual.label}</span><span className="text-[8px] tracking-[.12em] text-white/40">{visual.category.toUpperCase()}</span></figcaption></figure>)}</div><div className="mt-8 flex flex-col justify-between gap-6 border border-[#d7bd89]/25 bg-[#1d211d] p-7 sm:flex-row sm:items-center sm:p-9"><div><p className="text-[9px] tracking-[.22em] text-[#d7bd89]">VISUAL ASSET NOTE</p><p className="mt-3 max-w-2xl text-sm leading-7 text-white/55">A curated visual direction for contemporary spaces, considered materials and the possibilities of the built environment.</p></div><a href="#contact" className="inline-flex w-fit shrink-0 items-center gap-3 text-[10px] tracking-[.2em] text-[#e4ce9e]">DISCUSS A PROJECT <ArrowUpRight size={15}/></a></div></div></section>
+      <section id="projects" className="bg-[#111211] py-24 sm:py-32">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/15 pb-10 sm:flex-row sm:items-end">
+            <div><p className="text-[10px] tracking-[.28em] text-[#d7bd89]">ENERGIX PORTFOLIO</p><h2 className="mt-5 text-5xl font-light tracking-[-.055em] sm:text-7xl">The work.<br/><span className="text-[#d7bd89]">In motion.</span></h2></div>
+            <p className="max-w-sm text-sm leading-7 text-white/55">A visual selection from the Energix portfolio, presented in original supplied footage.</p>
+          </div>
+          <div className="mt-10 overflow-hidden rounded-[26px] border border-[#d7bd89]/25 bg-[#191c19] shadow-[0_28px_80px_rgba(0,0,0,.35)]">
+            <div className="relative aspect-[16/10] overflow-hidden bg-black sm:aspect-[16/8]">
+              <video key={portfolioVideos[activePortfolio].src} src={portfolioVideos[activePortfolio].src} aria-label={portfolioVideos[activePortfolio].label} className="h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-black/15"/>
+              <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
+                <div><p className="text-[9px] tracking-[.22em] text-[#e5d1a7]">PROJECT PORTFOLIO</p><p className="mt-2 text-xl font-light text-white sm:text-3xl">{portfolioVideos[activePortfolio].label}</p></div>
+                <div className="flex shrink-0 gap-2">
+                  <button type="button" aria-label="Previous portfolio video" onClick={() => setActivePortfolio((current) => (current + portfolioVideos.length - 1) % portfolioVideos.length)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md transition hover:border-[#d7bd89] hover:text-[#e5d1a7]"><ChevronLeft size={18}/></button>
+                  <button type="button" aria-label="Next portfolio video" onClick={() => setActivePortfolio((current) => (current + 1) % portfolioVideos.length)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md transition hover:border-[#d7bd89] hover:text-[#e5d1a7]"><ChevronRight size={18}/></button>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 px-5 py-4 sm:px-8">
+              <div className="flex gap-2">
+                {portfolioVideos.map((video, index) => <button key={video.src} type="button" aria-label={`Show ${video.label}`} aria-pressed={activePortfolio === index} onClick={() => setActivePortfolio(index)} className={`h-2 rounded-full transition-all ${activePortfolio === index ? "w-9 bg-[#d7bd89]" : "w-2 bg-white/30 hover:bg-white/60"}`}/>)}
+              </div>
+              <p className="text-[9px] tracking-[.18em] text-white/40">FOOTAGE {String(activePortfolio + 1).padStart(2, "0")} / {String(portfolioVideos.length).padStart(2, "0")} · AUTOPLAY LOOP</p>
+            </div>
+          </div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-4">
+            {portfolioVideos.map((video, index) => <button key={video.src} type="button" onClick={() => setActivePortfolio(index)} aria-pressed={activePortfolio === index} className={`group relative overflow-hidden rounded-xl border text-left transition ${activePortfolio === index ? "border-[#d7bd89]/80" : "border-white/10 hover:border-[#d7bd89]/45"}`}>
+              <video src={video.src} aria-hidden="true" className="aspect-[16/10] w-full object-cover opacity-75 transition group-hover:opacity-100" muted loop autoPlay playsInline preload="metadata"/>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-3 pb-3 pt-8 text-[9px] tracking-[.16em] text-white">{video.label.toUpperCase()}</span>
+            </button>)}
+          </div>
+        </div>
+      </section>
 
       <section id="contact" className="bg-[#eeeae1] py-24 text-[#171917] sm:py-32"><div className="mx-auto grid max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_.8fr] lg:gap-28 lg:px-12"><div><p className="text-[10px] tracking-[.28em] text-[#8e754a]">LET'S BUILD</p><h2 className="mt-6 text-5xl font-light leading-[1.02] tracking-[-.055em] sm:text-7xl">Have a project<br/>in <span className="font-medium">mind?</span></h2><p className="mt-8 max-w-lg text-base leading-8 text-black/60">Every strong project begins with a clear brief. Bring us your vision, scope and ambitions; let’s shape the right way forward.</p></div><div className="flex flex-col justify-between border-t border-black/20 pt-8 lg:border-l lg:border-t-0 lg:pl-12 lg:pt-0"><div><p className="text-[10px] tracking-[.2em] text-[#8e754a]">LET’S START A CONVERSATION</p><h3 className="mt-5 text-2xl font-medium">A considered start.<br/>A stronger outcome.</h3><p className="mt-4 max-w-sm text-sm leading-7 text-black/55">Explore our capabilities and approach, then connect with the Energix team through your established business channel.</p></div><div className="mt-14 rounded-2xl border border-black/10 bg-white/55 p-6 shadow-[0_12px_35px_rgba(20,20,18,.05)]"><p className="text-[10px] tracking-[.2em] text-black/40">WEBSITE</p><p className="mt-2 text-sm">energix.resofit.fit</p></div></div></div></section>
 
