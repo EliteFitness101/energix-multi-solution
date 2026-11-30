@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import heroArchitecture from "@/assets/hero-architecture.jpg";
 import projectVisual1 from "@/assets/project-1.jpg";
 import projectVisual2 from "@/assets/project-2.jpg";
@@ -45,6 +45,75 @@ export default function App() {
   const [enquiryEmail, setEnquiryEmail] = useState("");
   const [enquiryService, setEnquiryService] = useState("Property Listings & Brokerage");
   const [enquiryBrief, setEnquiryBrief] = useState("");
+  const [chatSessionToken] = useState(() => {
+    const storageKey = "energix.chatb2k.session.v1";
+    let token = localStorage.getItem(storageKey);
+    if (!token) {
+      const bytes = new Uint8Array(48);
+      crypto.getRandomValues(bytes);
+      token = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem(storageKey, token);
+    }
+    return token;
+  });
+  const [chatConversationId, setChatConversationId] = useState(() => localStorage.getItem("energix.chatb2k.conversation.v1") || "");
+  const [chatMessages, setChatMessages] = useState<{role:"user"|"assistant";content:string}[]>([
+    { role: "assistant", content: "Welcome to Energix. I’m Mavia, your ChatB2K Omni concierge. Tell me what you’re planning and I’ll help you take the next step." }
+  ]);
+  const [chatDraft, setChatDraft] = useState("");
+  const [chatSending, setChatSending] = useState(false);
+  const [chatError, setChatError] = useState("");
+  const [chatHistoryLoaded, setChatHistoryLoaded] = useState(false);
+  const chatEndpoint = "https://vbqjvmnhdtdhmeeudqnn.supabase.co/functions/v1/chatb2k-live-assistant";
+  useEffect(() => {
+    if (!assistantOpen || chatHistoryLoaded) return;
+    if (!chatConversationId) { setChatHistoryLoaded(true); return; }
+    let cancelled = false;
+    fetch(chatEndpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "history", persona: "mavia", session_token: chatSessionToken, conversation_id: chatConversationId }),
+      cache: "no-store"
+    }).then(async (response) => {
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || "Conversation history is unavailable.");
+      if (!cancelled && Array.isArray(payload.messages) && payload.messages.length) {
+        setChatMessages(payload.messages.map((item:{role:"user"|"assistant";content:string}) => ({ role:item.role, content:item.content })));
+      }
+    }).catch((error) => {
+      if (!cancelled) setChatError(error instanceof Error ? error.message : "Conversation history could not be loaded.");
+    }).finally(() => {
+      if (!cancelled) setChatHistoryLoaded(true);
+    });
+    return () => { cancelled = true; };
+  }, [assistantOpen, chatHistoryLoaded, chatConversationId, chatSessionToken]);
+  const sendChatMessage = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const message = chatDraft.trim();
+    if (!message || chatSending) return;
+    setChatSending(true);
+    setChatError("");
+    try {
+      const response = await fetch(chatEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message, persona: "mavia", session_token: chatSessionToken, conversation_id: chatConversationId || undefined, channel: "web" }),
+        cache: "no-store"
+      });
+      const payload = await response.json();
+      if (!response.ok || !payload.ok || payload.persisted !== true) throw new Error(payload.error || "The concierge could not complete your message. Please retry.");
+      if (payload.conversation_id) {
+        setChatConversationId(payload.conversation_id);
+        localStorage.setItem("energix.chatb2k.conversation.v1", payload.conversation_id);
+      }
+      setChatMessages((current) => [...current, { role:"user", content:message }, { role:"assistant", content:payload.reply }]);
+      setChatDraft("");
+    } catch (error) {
+      setChatError(error instanceof Error ? error.message : "Message could not be sent. Please try again.");
+    } finally {
+      setChatSending(false);
+    }
+  };
   const nav = [["Home", "#top"], ["Services", "#services"], ["Approach", "#approach"], ["About", "#about"], ["Projects", "#projects"], ["Contact", "#contact"]];
   const whatsappMessage = [
     "Hello Energix Multi Solution Nig Ltd.",
@@ -130,7 +199,23 @@ export default function App() {
           <div className="flex-1 overflow-y-auto p-5">
             <div className="rounded-2xl border border-white/10 bg-white/[.035] p-4">
               <p className="text-sm font-medium">Welcome to Energix.</p>
-              <p className="mt-2 text-xs leading-6 text-white/55">Explore the business or send a project brief directly to our team. Your selected service and contact details will be carried into the enquiry.</p>
+              <p className="mt-2 text-xs leading-6 text-white/55">Explore the business, ask a question or start a project brief. Mavia can help route your enquiry across Energix services.</p>
+            </div>
+            <div className="mt-4 rounded-2xl border border-[#d7bd89]/20 bg-black/20 p-4">
+              <div className="mb-3 flex items-center justify-between"><p className="text-[9px] font-semibold tracking-[.2em] text-[#e5d1a7]">CHATB2K OMNI · MAVIA</p><span className="flex items-center gap-1.5 text-[8px] tracking-[.12em] text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300"/> LIVE</span></div>
+              <div className="max-h-52 space-y-3 overflow-y-auto pr-1">
+                {chatMessages.map((item,index)=><div key={index} className={"max-w-[94%] rounded-xl px-3 py-2.5 "+(item.role==="user"?"ml-auto border border-[#d7bd89]/25 bg-[#d7bd89]/10":"border border-white/[.07] bg-white/[.045]")}>
+                  <p className="mb-1 text-[8px] tracking-[.16em] text-[#d7bd89]">{item.role==="user"?"YOU":"MAVIA"}</p>
+                  <p className="whitespace-pre-wrap text-[11px] leading-5 text-white/80">{item.content}</p>
+                </div>)}
+                {chatSending && <p className="text-[10px] text-[#e5d1a7]/70">Mavia is preparing a response…</p>}
+              </div>
+              <form onSubmit={sendChatMessage} className="mt-3 flex items-end gap-2 border-t border-white/10 pt-3">
+                <textarea value={chatDraft} onChange={(event)=>setChatDraft(event.target.value)} maxLength={2000} rows={2} placeholder="Ask about a property, project or service…" className="min-w-0 flex-1 resize-none rounded-xl border border-white/10 bg-white/[.045] px-3 py-2.5 text-[11px] leading-5 text-white outline-none placeholder:text-white/30 focus:border-[#d7bd89]/50" />
+                <button type="submit" disabled={!chatDraft.trim()||chatSending} aria-label="Send message to Mavia" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d7bd89] text-[#171917] transition hover:bg-[#ead8b3] disabled:cursor-not-allowed disabled:opacity-40"><ArrowUpRight size={17}/></button>
+              </form>
+              {chatError && <p role="status" className="mt-2 text-[9px] leading-4 text-rose-200/80">{chatError}</p>}
+              <p className="mt-2 text-center text-[8px] tracking-[.08em] text-white/30">Conversation history is saved for return visits on this browser.</p>
             </div>
             <p className="mb-3 mt-6 text-[9px] tracking-[.2em] text-[#d7bd89]">QUICK NAVIGATION</p>
             <div className="grid grid-cols-2 gap-2">
